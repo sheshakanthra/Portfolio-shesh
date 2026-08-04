@@ -6,7 +6,7 @@
 export const profile = {
   name: "Sheshakanth RA",
   role: "AI Developer & Software Engineer",
-  tagline: "I build AI tools that solve real problems — not demo projects.",
+  tagline: "I build AI systems and ship them to production.",
   location: "Chennai, India",
   email: "sheshubdm@gmail.com",
   github: "https://github.com/sheshakanthra",
@@ -26,7 +26,7 @@ export const profile = {
 export const stats = [
   { label: "internships", value: "2", accent: false },
   { label: "leetcode", value: "400+", accent: true },
-  { label: "shipped projects", value: "4", accent: false },
+  { label: "shipped projects", value: "12+", accent: false },
   { label: "cgpa", value: "8.0", accent: false },
 ] as const;
 
@@ -67,72 +67,73 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "hireflow-ai",
+    slug: "consilium",
     index: "01",
-    title: "HireFlow AI",
+    title: "Consilium",
     year: "2026",
     featured: true,
-    tech: ["Python", "Flask", "RAG", "AI Agents"],
-    repo: "https://github.com/sheshakanthra/HireFlow-AI",
+    tech: ["LangGraph", "FastAPI", "Groq", "pgvector", "Python"],
+    repo: "https://github.com/sheshakanthra/CONSI-LIUM",
     summary:
-      "An end-to-end AI recruitment pipeline — from resume upload to submitted application, with zero manual steps.",
+      "A multi-agent equity-research engine that verifies every claim against source filings instead of trusting the model.",
     problem:
-      "Resume screening and job applications are manual, slow, and inconsistent — hours spent on work that should be automated.",
+      "Equity research means reading hundreds of pages of filings and earnings calls to answer one question — and an LLM that summarises them confidently will still invent numbers that were never there.",
     approach:
-      "An AI agent parses resumes, semantically matches them to job descriptions with RAG, then autonomously searches and applies to relevant roles.",
+      "A multi-agent research engine built on LangGraph: specialist agents retrieve over filings and earnings calls with hybrid dense-plus-keyword search, an independent fact-checking agent verifies every claim against source documents, and a CI-gated eval harness blocks any change that regresses retrieval quality.",
     result:
-      "An end-to-end recruitment pipeline — upload to submitted application — with zero manual steps.",
+      "RAGAS faithfulness of 0.93, context precision of 1.00, and a 100% pass rate on the golden evaluation set — with the eval suite running in CI so those numbers hold on every commit.",
   },
   {
-    slug: "rag-emotional-support",
+    slug: "sightspeak",
     index: "02",
-    title: "RAG Emotional Support",
+    title: "SightSpeak",
     year: "2026",
     featured: true,
-    tech: ["Python", "Flask", "RAG", "SQLite"],
-    repo: "https://github.com/sheshakanthra/RAG-EMOTIONAL-SUPPORT",
+    tech: ["YOLOv8n", "ONNX Runtime", "Kotlin", "CameraX", "MLflow", "DVC"],
+    repo: "https://github.com/sheshakanthra/SightSpeak",
     summary:
-      "A private, context-aware journaling tool that grounds every response in your own past entries — on-device.",
+      "On-device object detection and spoken guidance for blind and low-vision users — no network, no data leaving the phone.",
     problem:
-      "Generic support tools don't remember your history or adapt to your patterns over time.",
+      "Vision assistance for blind and low-vision users is useless if it needs a network round trip — by the time a cloud API answers, the obstacle has already been walked into.",
     approach:
-      "A journaling platform using Retrieval-Augmented Generation that indexes past entries and grounds every new response in them.",
+      "Object detection running entirely on-device: YOLOv8n exported to ONNX Runtime for Android, wired to a CameraX frame pipeline and Android TTS for spoken guidance, with MLflow tracking experiments and DVC versioning datasets and model artifacts.",
     result:
-      "A private, context-aware reflection tool that gets more personal the more it's used — data stays on-device.",
+      "Real-time detection and audio guidance on a physical Android device with no network dependency and no data ever leaving the phone — deployed and tested on real hardware, not an emulator.",
   },
   {
-    slug: "dept-collection-agency",
+    slug: "llmguard-ci",
     index: "03",
-    title: "Dept-Collection-Agency",
-    year: "2025",
+    title: "LLMGuard-CI",
+    year: "2026",
     featured: false,
-    tech: ["TypeScript", "Python", "Docker", "REST APIs"],
-    repo: "https://github.com/sheshakanthra/DEPT-COLLECTION-AGENCY",
+    tech: ["Python", "CI/CD", "Evals", "Slack API"],
+    repo: "https://github.com/sheshakanthra/LLMGuard-CI",
     summary:
-      "Secure full-stack debt-collection platform with role-based access and enterprise-grade audit logging.",
+      "Regression detection for LLM applications — prompt versioning, automated evaluation, and Slack alerts that catch quality drops before they ship.",
     problem:
-      "Debt-collection workflows handle sensitive financial data and need strict access control plus a verifiable trail of every action.",
+      "Regression detection for LLM applications — prompt versioning, automated evaluation, and Slack alerts that catch quality drops before they ship.",
     approach:
-      "A full-stack platform with role-based access control, containerized services, and an audit-logging layer over every mutation.",
+      "Regression detection for LLM applications — prompt versioning, automated evaluation, and Slack alerts that catch quality drops before they ship.",
     result:
-      "A secure, enterprise-ready system where every action is authorized, traceable, and recoverable.",
+      "Regression detection for LLM applications — prompt versioning, automated evaluation, and Slack alerts that catch quality drops before they ship.",
   },
   {
-    slug: "expense-tracker",
+    slug: "terra-sight",
     index: "04",
-    title: "Expense Tracker",
-    year: "2025",
+    title: "Terra-Sight",
+    year: "2026",
     featured: false,
-    tech: ["Python", "Flask"],
-    repo: "https://github.com/sheshakanthra/expense_tracker",
+    tech: ["Sentinel-2", "FastAPI", "Next.js", "Supabase"],
+    repo: "https://github.com/sheshakanthra/Terra-Sight",
+    live: "https://terra-sight-web.vercel.app",
     summary:
-      "Clean expense tracking and analysis with category breakdowns and spending trends.",
+      "Satellite crop intelligence from free Sentinel-2 imagery and weather data — field-level vegetation health, deployed and live.",
     problem:
-      "Personal spending is hard to reason about without clear categorization and trend visibility.",
+      "Satellite crop intelligence from free Sentinel-2 imagery and weather data — field-level vegetation health, deployed and live.",
     approach:
-      "A lightweight Flask app that records transactions, groups them by category, and surfaces spending trends over time.",
+      "Satellite crop intelligence from free Sentinel-2 imagery and weather data — field-level vegetation health, deployed and live.",
     result:
-      "A clean, no-friction way to track expenses and actually understand where the money goes.",
+      "Satellite crop intelligence from free Sentinel-2 imagery and weather data — field-level vegetation health, deployed and live.",
   },
 ];
 
@@ -195,29 +196,36 @@ Contact: sheshubdm@gmail.com · github.com/sheshakanthra · linkedin.com/in/shes
 LeetCode: 400+ problems solved.
 
 # POSITIONING
-I build AI tools that solve real problems — not demo projects. Everything I ship
-goes from idea to deployed product. I care about agentic systems, RAG, and
-full-stack delivery.
+I build AI systems and ship them to production. Everything I ship goes from idea
+to deployed product. I care about agentic systems, RAG, and full-stack delivery.
 
 # PROJECTS
-1. HireFlow AI (2026) — Python, Flask, RAG, AI Agents.
-   An AI agent that parses resumes, semantically matches them to job descriptions
-   with RAG, then autonomously searches and applies to relevant roles. End-to-end
-   recruitment pipeline from resume upload to submitted application, zero manual steps.
-   This is my best / most ambitious project. repo: github.com/sheshakanthra/HireFlow-AI
+1. Consilium (2026) — LangGraph, FastAPI, Groq, pgvector, Python.
+   A multi-agent equity-research engine: specialist agents retrieve over filings
+   and earnings calls with hybrid dense-plus-keyword search, an independent
+   fact-checking agent verifies every claim against source documents, and a
+   CI-gated eval harness blocks any change that regresses retrieval quality.
+   RAGAS faithfulness of 0.93, context precision of 1.00, 100% pass rate on the
+   golden evaluation set — running in CI on every commit. This is my best /
+   most ambitious project. repo: github.com/sheshakanthra/CONSI-LIUM
 
-2. RAG Emotional Support (2026) — Python, Flask, RAG, SQLite.
-   A journaling platform using Retrieval-Augmented Generation that indexes past
-   entries and grounds every new response in them. Private and on-device; it gets
-   more personal the more it's used. repo: github.com/sheshakanthra/RAG-EMOTIONAL-SUPPORT
+2. SightSpeak (2026) — YOLOv8n, ONNX Runtime, Kotlin, CameraX, MLflow, DVC.
+   On-device object detection for blind and low-vision users: YOLOv8n exported
+   to ONNX Runtime for Android, wired to a CameraX frame pipeline and Android
+   TTS for spoken guidance, with MLflow tracking experiments and DVC versioning
+   datasets and model artifacts. Real-time detection and audio guidance on a
+   physical Android device — no network dependency, no data leaving the phone.
+   repo: github.com/sheshakanthra/SightSpeak
 
-3. Dept-Collection-Agency (2025) — TypeScript, Python, Docker, REST APIs.
-   Secure full-stack debt-collection platform with role-based access control and
-   enterprise-grade audit logging. repo: github.com/sheshakanthra/DEPT-COLLECTION-AGENCY
+3. LLMGuard-CI (2026) — Python, CI/CD, Evals, Slack API.
+   Regression detection for LLM applications — prompt versioning, automated
+   evaluation, and Slack alerts that catch quality drops before they ship.
+   repo: github.com/sheshakanthra/LLMGuard-CI
 
-4. Expense Tracker (2025) — Python, Flask.
-   Clean expense tracking with category breakdowns and spending trends.
-   repo: github.com/sheshakanthra/expense_tracker
+4. Terra-Sight (2026) — Sentinel-2, FastAPI, Next.js, Supabase.
+   Satellite crop intelligence from free Sentinel-2 imagery and weather data —
+   field-level vegetation health. Deployed and live at terra-sight-web.vercel.app.
+   repo: github.com/sheshakanthra/Terra-Sight
 
 Currently building: JobSense — agentic job discovery & auto-apply.
 
@@ -243,7 +251,7 @@ AI Fundamentals — IBM SkillsBuild (2025), CCNA Intro to Networks — Cisco (20
 Programming Essentials in Python — Cisco (2024).
 
 # WHY HIRE HIM
-I ship. Two internships, 400+ LeetCode solved, four deployed projects, and a track
+I ship. Two internships, 400+ LeetCode solved, 12+ shipped projects, and a track
 record of taking AI ideas all the way to production. I move fast, I sweat the details,
 and I work on the problem that's most worth solving — not the one that demos best.
 `.trim();
@@ -258,17 +266,17 @@ const scriptedEntries: ScriptedEntry[] = [
   {
     keys: ["best project", "best work", "favourite", "favorite", "proudest", "top project"],
     answer:
-      "My best project is HireFlow AI — an AI agent that parses a resume, matches it to job descriptions with RAG, then autonomously searches and applies to roles. It's a full end-to-end recruitment pipeline with zero manual steps.",
+      "My best project is Consilium — a multi-agent equity-research engine built on LangGraph, with an independent fact-checking agent and a CI-gated eval harness. It hits 0.93 RAGAS faithfulness and a 100% pass rate on the golden eval set.",
   },
   {
     keys: ["rag", "retrieval", "vector", "embedding"],
     answer:
-      "Yes — RAG is core to how I build. HireFlow AI uses it to semantically match resumes to jobs, and my RAG Emotional Support tool indexes past journal entries to ground every response in your own history.",
+      "Yes — RAG is core to how I build. Consilium is a multi-agent research engine that retrieves over filings and earnings calls with hybrid dense-plus-keyword search over pgvector, and verifies every claim against source documents.",
   },
   {
     keys: ["backend", "back end", "server", "api", "flask", "fastapi", "node"],
     answer:
-      "Backend is a strength — I work in Flask, FastAPI, and Node.js, build REST APIs, and containerize with Docker. My Dept-Collection-Agency platform has role-based access control and enterprise-grade audit logging.",
+      "Backend is a strength — I work in FastAPI, Flask, and Node.js, build REST APIs, and containerize with Docker. Consilium's multi-agent research engine runs on FastAPI with a CI-gated eval harness guarding retrieval quality.",
   },
   {
     keys: ["frontend", "front end", "react", "next", "ui", "tailwind"],
@@ -283,12 +291,12 @@ const scriptedEntries: ScriptedEntry[] = [
   {
     keys: ["why hire", "why should", "hire him", "hire you", "good fit", "value"],
     answer:
-      "I ship. Two internships, 400+ LeetCode solved, four deployed projects, and a habit of taking AI ideas all the way to production. I move fast, sweat the details, and work on the problem most worth solving.",
+      "I ship. Two internships, 400+ LeetCode solved, 12+ shipped projects, and a habit of taking AI ideas all the way to production. I move fast, sweat the details, and work on the problem most worth solving.",
   },
   {
     keys: ["agent", "agentic", "automation", "autonomous"],
     answer:
-      "Agentic systems are my main focus. At Evolve Robot Labs I build AI agents for workflow automation, retrieval, and task execution. HireFlow AI is an autonomous apply-to-jobs agent, and I'm building JobSense — agentic job discovery & auto-apply — right now.",
+      "Agentic systems are my main focus. At Evolve Robot Labs I build AI agents for workflow automation, retrieval, and task execution. Consilium is a multi-agent LangGraph research engine with independent fact-checking agents, and I'm building JobSense — agentic job discovery & auto-apply — right now.",
   },
   {
     keys: ["experience", "intern", "internship", "work history", "evolve", "titan"],
@@ -313,12 +321,12 @@ const scriptedEntries: ScriptedEntry[] = [
   {
     keys: ["currently", "building now", "jobsense", "working on"],
     answer:
-      "Right now I'm building JobSense — an agentic job discovery and auto-apply system. It's the natural next step from HireFlow AI: less manual job hunting, more autonomous matching and applying.",
+      "Right now I'm building JobSense — an agentic job discovery and auto-apply system. It's the natural next step from the agentic-systems work I do across Consilium and my internship at Evolve Robot Labs.",
   },
   {
     keys: ["who", "about", "introduce", "yourself", "tell me"],
     answer:
-      "I'm Sheshakanth RA — an AI Developer & Software Engineer in Chennai. I build AI tools that solve real problems and ship them to production: RAG systems, agents, and full-stack apps. Pre-final-year IT student, 8.0 CGPA, open to internships.",
+      "I'm Sheshakanth RA — an AI Developer & Software Engineer in Chennai. I build AI systems and ship them to production: multi-agent RAG pipelines, on-device computer vision, and full-stack apps. Pre-final-year IT student, 8.0 CGPA, open to internships.",
   },
 ];
 

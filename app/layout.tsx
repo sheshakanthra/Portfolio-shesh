@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     template: `%s — ${profile.name}`,
   },
   description:
-    "Sheshakanth RA builds AI tools that solve real problems — RAG systems, AI agents, and full-stack products, shipped to production. Open to internships.",
+    "Sheshakanth RA builds AI systems and ships them to production — multi-agent RAG pipelines, on-device computer vision, and full-stack products. Open to internships.",
   keywords: [
     "Sheshakanth RA",
     "AI Developer",

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { Github, ArrowUpRight } from "lucide-react";
+import { Github, ExternalLink, ArrowUpRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import type { Project } from "@/data/content";
 
@@ -58,6 +58,16 @@ export function ProjectCard({ project }: { project: Project }) {
         >
           <Github size={13} /> repo
         </Link>
+        {project.live && (
+          <Link
+            href={project.live}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-text-dim transition-colors duration-150 hover:text-accent"
+          >
+            <ExternalLink size={13} /> live
+          </Link>
+        )}
         <Link
           href={`/work/${project.slug}`}
           className="ml-auto inline-flex items-center gap-1 text-text-dim transition-colors duration-150 hover:text-accent"
