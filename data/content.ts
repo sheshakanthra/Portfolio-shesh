@@ -5,9 +5,12 @@
 
 export const profile = {
   name: "Sheshakanth RA",
-  role: "AI Developer & Software Engineer",
+  role: "AI Engineer and Software Developer",
   tagline: "I build AI systems and ship them to production.",
   location: "Chennai, India",
+  coords: "13.0827°N 80.2707°E",
+  timezone: "Asia/Kolkata",
+  utcOffset: "UTC+05:30",
   email: "sheshubdm@gmail.com",
   github: "https://github.com/sheshakanthra",
   githubUser: "sheshakanthra",
@@ -50,10 +53,14 @@ export const skills: { category: string; items: string[] }[] = [
   { category: "Infra", items: ["Docker", "MongoDB", "SQL", "Git", "Vercel"] },
 ];
 
+export type ProjectMetric = { label: string; value: string; pct: number };
+
 export type Project = {
   slug: string;
   index: string;
   title: string;
+  /** One-line role descriptor for the dossier index, drawn from the summary. */
+  signal: string;
   year: string;
   featured: boolean;
   tech: string[];
@@ -63,6 +70,10 @@ export type Project = {
   problem: string;
   approach: string;
   result: string;
+  /** Data flow through the system, derived from the approach. */
+  architecture: string[];
+  /** Verified evaluation numbers only — never invented. */
+  metrics?: ProjectMetric[];
 };
 
 export const projects: Project[] = [
@@ -70,10 +81,24 @@ export const projects: Project[] = [
     slug: "consilium",
     index: "01",
     title: "Consilium",
+    signal: "Multi-agent equity research",
     year: "2026",
     featured: true,
     tech: ["LangGraph", "FastAPI", "Groq", "pgvector", "Python"],
     repo: "https://github.com/sheshakanthra/CONSI-LIUM",
+    architecture: [
+      "query",
+      "specialist agents",
+      "hybrid retrieval",
+      "fact-check agent",
+      "CI eval gate",
+      "verified answer",
+    ],
+    metrics: [
+      { label: "RAGAS faithfulness", value: "0.93", pct: 93 },
+      { label: "Context precision", value: "1.00", pct: 100 },
+      { label: "Golden-set pass rate", value: "100%", pct: 100 },
+    ],
     summary:
       "A multi-agent equity-research engine that verifies every claim against source filings instead of trusting the model.",
     problem:
@@ -87,10 +112,18 @@ export const projects: Project[] = [
     slug: "sightspeak",
     index: "02",
     title: "SightSpeak",
+    signal: "On-device assistive vision",
     year: "2026",
     featured: true,
     tech: ["YOLOv8n", "ONNX Runtime", "Kotlin", "CameraX", "MLflow", "DVC"],
     repo: "https://github.com/sheshakanthra/SightSpeak",
+    architecture: [
+      "CameraX frames",
+      "YOLOv8n · ONNX",
+      "detections",
+      "Android TTS",
+      "spoken guidance",
+    ],
     summary:
       "On-device object detection and spoken guidance for blind and low-vision users — no network, no data leaving the phone.",
     problem:
@@ -104,36 +137,52 @@ export const projects: Project[] = [
     slug: "llmguard-ci",
     index: "03",
     title: "LLMGuard-CI",
+    signal: "LLM regression detection",
     year: "2026",
     featured: false,
     tech: ["Python", "CI/CD", "Evals", "Slack API"],
     repo: "https://github.com/sheshakanthra/LLMGuard-CI",
+    architecture: [
+      "prompt change",
+      "versioned",
+      "CI eval run",
+      "score vs baseline",
+      "Slack alert / merge",
+    ],
     summary:
       "Regression detection for LLM applications — prompt versioning, automated evaluation, and Slack alerts that catch quality drops before they ship.",
     problem:
-      "Regression detection for LLM applications — prompt versioning, automated evaluation, and Slack alerts that catch quality drops before they ship.",
+      "A prompt edit that improves one answer can quietly degrade ten others — and without automated evaluation, teams find out from their users instead of their pipeline.",
     approach:
-      "Regression detection for LLM applications — prompt versioning, automated evaluation, and Slack alerts that catch quality drops before they ship.",
+      "Prompt versioning wired into CI: every change runs through automated evaluation and is scored before it ships, with Slack alerts firing the moment a change drops quality.",
     result:
-      "Regression detection for LLM applications — prompt versioning, automated evaluation, and Slack alerts that catch quality drops before they ship.",
+      "Quality regressions surface as failing checks and Slack alerts at review time — caught before they ship, not after.",
   },
   {
     slug: "terra-sight",
     index: "04",
     title: "Terra-Sight",
+    signal: "Satellite crop intelligence",
     year: "2026",
     featured: false,
     tech: ["Sentinel-2", "FastAPI", "Next.js", "Supabase"],
     repo: "https://github.com/sheshakanthra/Terra-Sight",
     live: "https://terra-sight-web.vercel.app",
+    architecture: [
+      "Sentinel-2 + weather",
+      "FastAPI pipeline",
+      "vegetation health",
+      "Supabase",
+      "Next.js dashboard",
+    ],
     summary:
       "Satellite crop intelligence from free Sentinel-2 imagery and weather data — field-level vegetation health, deployed and live.",
     problem:
-      "Satellite crop intelligence from free Sentinel-2 imagery and weather data — field-level vegetation health, deployed and live.",
+      "Field-level crop monitoring usually means paid imagery or manual scouting — the data already exists in free satellite passes, but it isn't usable by the people who need it.",
     approach:
-      "Satellite crop intelligence from free Sentinel-2 imagery and weather data — field-level vegetation health, deployed and live.",
+      "A FastAPI pipeline that combines free Sentinel-2 imagery with weather data to derive field-level vegetation health, stored in Supabase and served through a Next.js dashboard.",
     result:
-      "Satellite crop intelligence from free Sentinel-2 imagery and weather data — field-level vegetation health, deployed and live.",
+      "Deployed and live at terra-sight-web.vercel.app — field-level vegetation health built entirely on free, open data.",
   },
 ];
 
@@ -188,7 +237,7 @@ say you're focused on Sheshakanth and steer back to his work. Never invent facts
 
 # IDENTITY
 Name: Sheshakanth RA
-Role: AI Developer & Software Engineer
+Role: AI Engineer and Software Developer
 Location: Chennai, India
 Education: B.Tech IT at Chennai Institute of Technology (2024–2028), pre-final year, CGPA 8.0
 Status: Open to internships, freelance, and interesting problems. Replies within 24 hours.
@@ -281,7 +330,7 @@ const scriptedEntries: ScriptedEntry[] = [
   {
     keys: ["frontend", "front end", "react", "next", "ui", "tailwind"],
     answer:
-      "On the frontend I build with React, Next.js, TypeScript, and Tailwind — this site is a Next.js 15 app. I like interfaces that feel like real developer tooling: calm, precise, fast.",
+      "On the frontend I build with React, Next.js, TypeScript, and Tailwind — this site is a Next.js 16 app. I like interfaces that feel like real developer tooling: calm, precise, fast.",
   },
   {
     keys: ["tech stack", "stack", "technolog", "tools", "languages", "skills"],
@@ -326,7 +375,7 @@ const scriptedEntries: ScriptedEntry[] = [
   {
     keys: ["who", "about", "introduce", "yourself", "tell me"],
     answer:
-      "I'm Sheshakanth RA — an AI Developer & Software Engineer in Chennai. I build AI systems and ship them to production: multi-agent RAG pipelines, on-device computer vision, and full-stack apps. Pre-final-year IT student, 8.0 CGPA, open to internships.",
+      "I'm Sheshakanth RA — an AI Engineer and Software Developer in Chennai. I build AI systems and ship them to production: multi-agent RAG pipelines, on-device computer vision, and full-stack apps. Pre-final-year IT student, 8.0 CGPA, open to internships.",
   },
 ];
 

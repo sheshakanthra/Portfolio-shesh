@@ -55,8 +55,13 @@ export function Experience() {
                 )}
               </span>
 
-              <p className="font-mono text-[11px] uppercase tracking-wider text-text-dim">
+              <p className="tnum font-mono text-[11px] uppercase tracking-wider text-text-dim">
                 {e.date}
+                {e.current && (
+                  <span className="ml-2 rounded-[3px] border border-accent/40 px-1.5 py-0.5 text-[9px] tracking-[0.14em] text-accent">
+                    Active
+                  </span>
+                )}
               </p>
               <h3 className="tracking-display mt-1.5 font-sans text-[18px] font-semibold text-text">
                 {e.role}

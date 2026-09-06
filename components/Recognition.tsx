@@ -35,9 +35,7 @@ function CountStat({
       duration: 1.4,
       ease: "easeOut",
       onUpdate: (v) => {
-        setDisplay(
-          (isFloat ? v.toFixed(1) : Math.round(v).toString()) + suffix
-        );
+        setDisplay((isFloat ? v.toFixed(1) : Math.round(v).toString()) + suffix);
       },
       onComplete: () => setDisplay(value),
     });
@@ -45,16 +43,9 @@ function CountStat({
   }, [inView, value, reduce]);
 
   return (
-    <div
-      ref={ref}
-      className="rounded-[8px] border border-border p-6"
-      style={{
-        background:
-          "linear-gradient(145deg, var(--surface) 0%, var(--surface-2) 100%)",
-      }}
-    >
+    <div ref={ref} className="px-6 py-6 first:pl-0 sm:px-8">
       <p
-        className={`tracking-display font-mono text-[44px] font-semibold leading-none ${
+        className={`tnum font-mono text-[clamp(34px,4vw,46px)] font-semibold leading-none ${
           accent ? "text-accent" : "text-text"
         }`}
       >
@@ -69,34 +60,31 @@ function CountStat({
 
 export function Recognition() {
   return (
-    <Section id="recognition" label="~/recognition">
-      {/* Stat cards with counter animation */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        {recognitionStats.map((s, i) => (
-          <Reveal key={s.label} delay={i * 0.07}>
-            <CountStat value={s.value} label={s.label} accent={s.accent} />
-          </Reveal>
-        ))}
-      </div>
-
-      {/* Certifications */}
+    <Section id="recognition" label="~/proof">
+      {/* Stat readout — one instrument strip, not three floating cards */}
       <Reveal>
-        <ul className="mt-10 divide-y divide-border border-t border-border">
+        <div className="flex flex-col divide-y divide-border border-y border-border sm:flex-row sm:divide-x sm:divide-y-0">
+          {recognitionStats.map((s) => (
+            <CountStat key={s.label} value={s.value} label={s.label} accent={s.accent} />
+          ))}
+        </div>
+      </Reveal>
+
+      {/* Certification ledger */}
+      <Reveal delay={0.08}>
+        <p className="section-label mt-12" style={{ fontSize: "10px" }}>
+          Certifications
+        </p>
+        <ul className="mt-4 divide-y divide-border border-t border-border">
           {certifications.map((c) => (
             <li
               key={c.index}
-              className="flex flex-wrap items-baseline gap-3 py-3.5 transition-colors duration-150 hover:bg-surface/40"
+              className="flex flex-wrap items-baseline gap-3 py-3.5 transition-colors duration-150 hover:bg-accent-wash"
             >
-              <span className="font-mono text-[11px] text-accent/60">
-                {c.index}
-              </span>
+              <span className="tnum font-mono text-[11px] text-accent">{c.index}</span>
               <span className="text-[14px] text-text">{c.name}</span>
-              <span className="font-mono text-[12px] text-text-dim">
-                — {c.issuer}
-              </span>
-              <span className="ml-auto font-mono text-[12px] text-text-dim">
-                {c.year}
-              </span>
+              <span className="font-mono text-[12px] text-text-dim">— {c.issuer}</span>
+              <span className="tnum ml-auto font-mono text-[12px] text-text-dim">{c.year}</span>
             </li>
           ))}
         </ul>

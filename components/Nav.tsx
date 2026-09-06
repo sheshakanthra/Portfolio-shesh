@@ -91,8 +91,8 @@ export function Nav() {
           {/* Right cluster */}
           <div className="flex items-center gap-3">
             <motion.button
-              whileHover={reduce ? undefined : { scale: 1.03 }}
-              whileTap={reduce ? undefined : { scale: 0.97 }}
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
               onClick={openPalette}
               className="hidden items-center gap-1.5 rounded-[5px] border border-border bg-surface px-2.5 py-1 font-mono text-[11px] text-text-dim transition-colors hover:border-border-hover hover:text-text md:flex"
               aria-label="Open command palette"
@@ -102,8 +102,8 @@ export function Nav() {
             </motion.button>
 
             <motion.div
-              whileHover={reduce ? undefined : { scale: 1.15, y: -1 }}
-              whileTap={reduce ? undefined : { scale: 0.92 }}
+              whileHover={{ scale: 1.15, y: -1 }}
+              whileTap={{ scale: 0.92 }}
               transition={{ duration: 0.15, ease: "easeOut" }}
             >
               <Link
@@ -143,7 +143,7 @@ export function Nav() {
                 sr<span className="text-accent">_</span>
               </span>
               <motion.button
-                whileTap={reduce ? undefined : { scale: 0.9 }}
+                whileTap={{ scale: 0.9 }}
                 onClick={() => setOpen(false)}
                 className="text-text-dim hover:text-text"
                 aria-label="Close menu"

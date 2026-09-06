@@ -66,7 +66,7 @@ export function CommandPalette() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.15 }}
-          className="fixed inset-0 z-[80] flex items-start justify-center bg-base/75 p-4 pt-[18vh] backdrop-blur-md"
+          className="fixed inset-0 z-[80] flex items-start justify-center bg-base/70 p-4 pt-[18vh] backdrop-blur-md"
           onClick={() => setOpen(false)}
         >
           <motion.div
@@ -80,7 +80,7 @@ export function CommandPalette() {
               background:
                 "linear-gradient(160deg, var(--surface) 0%, var(--surface-2) 100%)",
               boxShadow:
-                "0 0 0 1px rgba(255,255,255,0.04), 0 24px 64px rgba(0,0,0,0.6)",
+                "0 0 0 1px rgba(180,80,31,0.10), 0 24px 64px rgba(74,48,26,0.18)",
             }}
           >
             <Command label="Command palette" className="font-mono" loop>

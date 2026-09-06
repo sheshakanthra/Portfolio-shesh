@@ -1,22 +1,25 @@
 "use client";
 
 import * as React from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { CornerDownLeft } from "lucide-react";
 import { suggestedChips } from "@/data/content";
 import { cn } from "@/lib/utils";
+import { EASE } from "@/lib/motion";
 
 type Status = "idle" | "thinking" | "streaming" | "done";
+type AgentMode = "groq" | "scripted" | null;
 
 export const ASK_FOCUS_EVENT = "ask-terminal:focus";
 
 export function AskTerminal() {
-  const reduce = useReducedMotion();
   const [value, setValue] = React.useState("");
   const [answer, setAnswer] = React.useState("");
   const [status, setStatus] = React.useState<Status>("idle");
   const [activeQ, setActiveQ] = React.useState<string>("");
   const [focused, setFocused] = React.useState(false);
+  const [mode, setMode] = React.useState<AgentMode>(null);
+  const [latency, setLatency] = React.useState<number | null>(null);
   const inputRef = React.useRef<HTMLInputElement>(null);
   const abortRef = React.useRef<AbortController | null>(null);
 
@@ -41,7 +44,9 @@ export function AskTerminal() {
       setActiveQ(q);
       setValue("");
       setAnswer("");
+      setLatency(null);
       setStatus("thinking");
+      const t0 = performance.now();
 
       try {
         const res = await fetch("/api/ask", {
@@ -52,6 +57,8 @@ export function AskTerminal() {
         });
 
         if (!res.body) throw new Error("no stream");
+        const modeHeader = res.headers.get("X-Agent-Mode");
+        setMode(modeHeader === "groq" ? "groq" : "scripted");
 
         const reader = res.body.getReader();
         const decoder = new TextDecoder();
@@ -61,6 +68,7 @@ export function AskTerminal() {
           const { done, value: chunk } = await reader.read();
           if (done) break;
           if (first) {
+            setLatency(Math.round(performance.now() - t0));
             setStatus("streaming");
             first = false;
           }
@@ -69,8 +77,9 @@ export function AskTerminal() {
         setStatus("done");
       } catch (err) {
         if ((err as Error).name === "AbortError") return;
+        setMode(null);
         setAnswer(
-          "Something went wrong reaching the agent — but Sheshakanth builds AI tools that solve real problems. Try a suggested question, or email sheshubdm@gmail.com."
+          "The agent is unreachable right now. Try again in a moment, or email sheshubdm@gmail.com directly."
         );
         setStatus("done");
       }
@@ -89,32 +98,34 @@ export function AskTerminal() {
     <div className="w-full max-w-[620px]">
       {/* Terminal panel */}
       <motion.div
-        animate={focused ? {
-          boxShadow: "0 0 0 1px rgba(245,158,11,0.25), 0 4px 24px rgba(0,0,0,0.4)"
-        } : {
-          boxShadow: "0 0 0 1px transparent, 0 0 0 rgba(0,0,0,0)"
-        }}
+        animate={
+          focused
+            ? { boxShadow: "0 0 0 1px rgba(180,80,31,0.35), 0 4px 24px rgba(74,48,26,0.13)" }
+            : { boxShadow: "0 0 0 1px transparent, 0 0 0 rgba(74,48,26,0)" }
+        }
         transition={{ duration: 0.2 }}
-        className="overflow-hidden rounded-[8px] border border-border"
-        style={{ background: "linear-gradient(160deg, var(--surface) 0%, var(--surface-2) 100%)" }}
+        className="panel-fill crosshair overflow-hidden rounded-[8px] border border-border"
       >
-        {/* Header — clean, no fake OS dots */}
+        {/* Header */}
         <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
           <span className="section-label" style={{ fontSize: "10px" }}>
             Live Agent
           </span>
-          <span className="flex items-center gap-1.5 font-mono text-[11px] text-live">
-            <span className="relative inline-flex h-1.5 w-1.5">
-              <span className="live-ping absolute inline-flex h-full w-full" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-live" />
+          <span className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-wider">
+            {mode === "groq" && <span className="text-text-subtle">llama-3.3-70b</span>}
+            {mode === "scripted" && <span className="text-text-subtle">scripted mode</span>}
+            <span className="flex items-center gap-1.5 normal-case text-live">
+              <span className="relative inline-flex h-1.5 w-1.5">
+                <span className="live-ping absolute inline-flex h-full w-full" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-live" />
+              </span>
+              online
             </span>
-            online
           </span>
         </div>
 
         {/* Body */}
         <div className="px-4 py-4 font-mono text-[13px] leading-relaxed">
-          {/* Answer area */}
           <div className="min-h-[72px]" aria-live="polite" aria-busy={busy}>
             {activeQ && (
               <p className="mb-2.5 text-text-dim">
@@ -138,7 +149,8 @@ export function AskTerminal() {
             {status === "idle" && (
               <p className="text-[13px] text-text-dim">
                 Ask me anything about Sheshakanth — his projects, his stack, why
-                you should hire him. I&apos;m a small RAG-lite agent he built.
+                you should hire him. I&apos;m a small RAG-lite agent he built into
+                this page.
               </p>
             )}
           </div>
@@ -162,14 +174,19 @@ export function AskTerminal() {
               autoComplete="off"
               spellCheck={false}
               placeholder={busy ? "" : "what's his best project?"}
-              className="min-w-0 flex-1 bg-transparent text-[13px] text-text caret-accent placeholder:text-text-dim/50 focus:outline-none"
+              className="min-w-0 flex-1 bg-transparent text-[13px] text-text caret-accent placeholder:text-text-subtle focus:outline-none"
               aria-label="Ask the agent a question about Sheshakanth"
             />
+            {status === "done" && latency !== null && (
+              <span className="tnum hidden shrink-0 font-mono text-[10px] text-text-subtle sm:inline">
+                {latency}ms
+              </span>
+            )}
             <motion.button
               type="submit"
               disabled={busy || !value.trim()}
-              whileHover={reduce ? undefined : { scale: 1.1 }}
-              whileTap={reduce ? undefined : { scale: 0.9 }}
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
               transition={{ duration: 0.12 }}
               className="shrink-0 rounded-[5px] border border-border p-1 text-text-dim transition-colors hover:border-accent hover:text-accent disabled:opacity-30"
               aria-label="Send question"
@@ -188,11 +205,11 @@ export function AskTerminal() {
             type="button"
             onClick={() => ask(chip)}
             disabled={busy}
-            initial={reduce ? false : { opacity: 0, y: 6 }}
+            initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 + i * 0.07, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            whileHover={reduce ? undefined : { scale: 1.04, y: -1 }}
-            whileTap={reduce ? undefined : { scale: 0.96 }}
+            transition={{ delay: 0.4 + i * 0.07, duration: 0.45, ease: EASE }}
+            whileHover={{ scale: 1.04, y: -1 }}
+            whileTap={{ scale: 0.96 }}
             className={cn(
               "rounded-[5px] border border-border bg-surface px-2.5 py-1 font-mono text-[11px] tracking-wide text-text-dim",
               "transition-colors duration-150 hover:border-accent/40 hover:text-text disabled:opacity-40"

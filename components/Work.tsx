@@ -1,51 +1,26 @@
-"use client";
-
-import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { Section } from "@/components/Section";
-import { CaseStudy } from "@/components/CaseStudy";
-import { ProjectCard } from "@/components/ProjectCard";
+import { ProjectDossier } from "@/components/ProjectDossier";
 import { projects } from "@/data/content";
 
 export function Work() {
-  const reduce = useReducedMotion();
-  const featured = projects.filter((p) => p.featured);
-  const quick = projects.filter((p) => !p.featured);
-
   return (
     <Section id="work" label="~/work">
-      <div className="space-y-6">
-        {featured.map((p, i) => (
-          <Reveal key={p.slug} delay={i * 0.05}>
-            <CaseStudy project={p} />
-          </Reveal>
-        ))}
+      <Reveal>
+        <h2 className="font-display text-[clamp(28px,4.5vw,42px)] font-bold uppercase leading-tight text-text">
+          Systems, shipped.
+        </h2>
+        <p className="mt-3 max-w-[52ch] text-[15px] leading-relaxed text-text-dim">
+          Every project here is deployed, not a demo. Open a dossier to see the
+          problem, the system that solves it, and how quality is measured.
+        </p>
+      </Reveal>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {quick.map((p, i) => (
-            <Reveal key={p.slug} delay={i * 0.05}>
-              <ProjectCard project={p} />
-            </Reveal>
-          ))}
+      <Reveal delay={0.08}>
+        <div className="mt-10">
+          <ProjectDossier projects={projects} />
         </div>
-
-        <Reveal>
-          <motion.div
-            whileHover={reduce ? undefined : { x: 3 }}
-            transition={{ duration: 0.15, ease: "easeOut" }}
-            className="inline-block"
-          >
-            <Link
-              href="/work"
-              className="inline-flex items-center gap-1.5 font-mono text-[12px] uppercase tracking-wider text-text-dim transition-colors duration-150 hover:text-accent"
-            >
-              all projects <ArrowRight size={13} />
-            </Link>
-          </motion.div>
-        </Reveal>
-      </div>
+      </Reveal>
     </Section>
   );
 }

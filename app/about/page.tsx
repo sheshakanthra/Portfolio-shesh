@@ -6,7 +6,7 @@ import { Recognition } from "@/components/Recognition";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Sheshakanth RA — pre-final-year AI Developer building agentic systems, RAG, and full-stack products. Experience, skills, and recognition.",
+    "Sheshakanth RA — pre-final-year AI Engineer building agentic systems, RAG, and full-stack products. Experience, skills, and recognition.",
 };
 
 export default function AboutPage() {

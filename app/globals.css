@@ -1,37 +1,60 @@
 @import "tailwindcss";
 
 /* ─────────────────────────────────────────────────────────────────────────
-   Design tokens — "Precision Signal"
-   Zinc-950 base · amber-400 accent · precise, restrained
+   Design tokens — "Ember Console"
+   Warm off-white ground · burnt-orange signal · one sand panel · engineered type
+
+   One neutral family only: every grey is warmed toward the orange (hue ~30°).
+   No cool greys anywhere. Every text token below is measured against --base
+   and clears WCAG AA for small text (4.5:1); graphic tokens clear 3:1.
    ───────────────────────────────────────────────────────────────────────── */
 :root {
-  /* Surfaces — zinc hierarchy */
-  --base: #09090b;
-  --surface: #111113;
-  --surface-2: #18181b;
-  --surface-3: #1f1f24;
-  --border: #27272a;
-  --border-hover: #3f3f46;
+  /* Surfaces — warm paper hierarchy (never pure white) */
+  --base: #fcfaf7;
+  --surface: #f7f2ea;
+  --surface-2: #f1eade;
+  --surface-3: #e8dfd0;
+  --border: #e4dbce;
+  --border-hover: #c9b8a1;
 
-  /* Text */
-  --text: #fafafa;
-  --text-dim: #71717a;
-  --text-subtle: #3f3f46;
+  /* Text — warm ink, never pure black */
+  --text: #241d16;        /* 15.9:1 on --base */
+  --text-dim: #5c4f42;    /*  7.6:1 on --base */
+  --text-subtle: #7e6b5b; /*  4.9:1 on --base */
 
-  /* Accent — amber-400, used with restraint */
-  --accent: #f59e0b;
-  --accent-dim: #b45309;
-  --accent-glow: rgba(245, 158, 11, 0.08);
+  /* Accent — burnt orange, the single signal colour.
+     --accent is text-safe (4.9:1); --accent-bright is for graphic fills
+     only (3.2:1), where the deep rust would read as heavy. */
+  --accent: #b4501f;
+  --accent-bright: #e06b26;
+  --accent-dim: #8f3d14;
+  --accent-wash: rgba(180, 80, 31, 0.07);
+  --accent-glow: rgba(224, 107, 38, 0.20);
 
-  /* Status */
-  --live: #34d399;
+  /* Sand panel — the one tonal break. A deeper shade of the same family
+     rather than an inversion, so the page never jumps light-to-dark. */
+  --paper: #f0e7da;
+  --paper-2: #e7dccb;
+  --paper-border: #d3c4ac;
+  --paper-text: #241d16;   /* 13.6:1 on --paper */
+  --paper-dim: #5c4f42;    /*  6.5:1 on --paper */
+  --paper-subtle: #6e5c4d; /*  5.2:1 on --paper */
 
-  /* Heatmap amber ramp */
-  --heat-0: #18181b;
-  --heat-1: #3a2800;
-  --heat-2: #78550a;
-  --heat-3: #a87200;
-  --heat-4: #f59e0b;
+  /* Status — available/online. Semantic state, not a second brand accent. */
+  --live: #2f7d4f;
+
+  /* Heatmap — warm ramp from empty cell to full ember */
+  --heat-0: #ece4d7;
+  --heat-1: #f6d9bd;
+  --heat-2: #eeae76;
+  --heat-3: #dc7b33;
+  --heat-4: #b4501f;
+
+  /* Motion — one physical language */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-base: 300ms;
+  --dur-slow: 550ms;
 }
 
 @theme inline {
@@ -45,11 +68,20 @@
   --color-text-dim: var(--text-dim);
   --color-text-subtle: var(--text-subtle);
   --color-accent: var(--accent);
+  --color-accent-bright: var(--accent-bright);
   --color-accent-dim: var(--accent-dim);
+  --color-accent-wash: var(--accent-wash);
   --color-live: var(--live);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-paper-border: var(--paper-border);
+  --color-paper-text: var(--paper-text);
+  --color-paper-dim: var(--paper-dim);
+  --color-paper-subtle: var(--paper-subtle);
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+  --font-display: var(--font-archivo), var(--font-geist-sans), ui-sans-serif, sans-serif;
 
   --radius-card: 8px;
   --radius-sm: 5px;
@@ -62,6 +94,7 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  background-color: var(--base);
 }
 
 body {
@@ -70,6 +103,7 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
 :focus-visible {
@@ -83,21 +117,60 @@ body {
   color: var(--base);
 }
 
+/* Sand zone — the tonal panel keeps its own focus + selection contrast */
+.paper-zone :focus-visible {
+  outline-color: var(--accent-dim);
+}
+.paper-zone ::selection {
+  background: var(--paper-text);
+  color: var(--paper);
+}
+
 /* Scrollbar */
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: var(--base); }
 ::-webkit-scrollbar-thumb {
-  background: var(--surface-2);
+  background: var(--border);
   border-radius: 99px;
   border: 2px solid var(--base);
 }
 ::-webkit-scrollbar-thumb:hover { background: var(--border-hover); }
 
+/* ─── Ambient wash — carries the orange across every screen, not just the
+       hero. Fixed layer at z-0; page content sits at z-1. ──────────────── */
+.ambient-wash {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 900px 620px at 8% -10%, rgba(224, 107, 38, 0.13) 0%, transparent 62%),
+    radial-gradient(ellipse 820px 580px at 96% 4%, rgba(180, 80, 31, 0.075) 0%, transparent 60%),
+    radial-gradient(ellipse 700px 520px at 50% 108%, rgba(224, 107, 38, 0.07) 0%, transparent 64%);
+}
+
+/* ─── Grain — breaks the flatness of a light ground so it reads as paper.
+       pointer-events:none, so it never intercepts a click. ─────────────── */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+}
+
 /* ─── Typography utilities ───────────────────────────────────────────────── */
+.font-display {
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  letter-spacing: -0.03em;
+}
 .tracking-display { letter-spacing: -0.04em; }
 .text-balance { text-wrap: balance; }
+.tnum { font-variant-numeric: tabular-nums; }
 
-/* ─── Section label — amber rule + uppercase mono ────────────────────────── */
+/* ─── Section label — orange rule + uppercase mono ───────────────────────── */
 .section-label {
   display: inline-flex;
   align-items: center;
@@ -127,6 +200,58 @@ body {
   text-transform: uppercase;
 }
 
+/* ─── Crosshair panel — corner ticks, the framing device of the console ──── */
+.crosshair {
+  position: relative;
+}
+.crosshair::before,
+.crosshair::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  pointer-events: none;
+  transition: border-color var(--dur-base) var(--ease-out);
+}
+.crosshair::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1px solid var(--border-hover);
+  border-left: 1px solid var(--border-hover);
+}
+.crosshair::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1px solid var(--border-hover);
+  border-right: 1px solid var(--border-hover);
+}
+.crosshair:hover::before,
+.crosshair:hover::after,
+.crosshair:focus-within::before,
+.crosshair:focus-within::after {
+  border-color: var(--accent);
+}
+
+/* ─── Blueprint grid texture — hero + key panels only ────────────────────── */
+.grid-texture {
+  background-image:
+    linear-gradient(to right, rgba(90, 62, 40, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(90, 62, 40, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 40% 30%, black 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 90% 80% at 40% 30%, black 30%, transparent 75%);
+}
+
+/* ─── Panel fill — the standard raised surface, warm and slightly lit ────── */
+.panel-fill {
+  background: linear-gradient(160deg, var(--surface) 0%, var(--surface-2) 100%);
+}
+
+/* ─── Meter fill — ember gradient for evaluation bars ────────────────────── */
+.meter-fill {
+  background: linear-gradient(90deg, var(--accent-bright) 0%, var(--accent) 100%);
+}
+
 /* ─── Nav underline sweep ────────────────────────────────────────────────── */
 .nav-link {
   position: relative;
@@ -142,11 +267,23 @@ body {
   opacity: 0;
   transform: scaleX(0.5);
   transform-origin: left;
-  transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.22s ease, transform 0.28s var(--ease-out);
 }
 .nav-link:hover::after {
-  opacity: 0.4;
+  opacity: 0.5;
   transform: scaleX(1);
+}
+
+/* ─── Link underline animation (inline prose links) ──────────────────────── */
+.link-sweep {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size var(--dur-base) var(--ease-out);
+}
+.link-sweep:hover {
+  background-size: 100% 1px;
 }
 
 /* ─── Animations ─────────────────────────────────────────────────────────── */
@@ -156,11 +293,11 @@ body {
 }
 .cursor-blink { animation: blink 1.2s step-end infinite; }
 
-@keyframes amber-pulse {
-  0%, 100% { opacity: 0.4; }
+@keyframes ember-pulse {
+  0%, 100% { opacity: 0.45; }
   50% { opacity: 1; }
 }
-.amber-pulse { animation: amber-pulse 1.2s ease-in-out infinite; }
+.amber-pulse { animation: ember-pulse 1.2s ease-in-out infinite; }
 
 @keyframes live-ping {
   0% { transform: scale(1); opacity: 0.6; }
@@ -173,6 +310,17 @@ body {
   border-radius: 9999px;
   background: var(--live);
   animation: live-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes shimmer {
+  0% { opacity: 0.5; }
+  50% { opacity: 1; }
+  100% { opacity: 0.5; }
+}
+.skeleton {
+  animation: shimmer 1.6s ease-in-out infinite;
+  background: var(--surface-3);
+  border-radius: 4px;
 }
 
 /* ─── View Transitions ───────────────────────────────────────────────────── */

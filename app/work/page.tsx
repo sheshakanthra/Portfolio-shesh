@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Section } from "@/components/Section";
 import { Reveal } from "@/components/Reveal";
-import { CaseStudy } from "@/components/CaseStudy";
-import { ProjectCard } from "@/components/ProjectCard";
+import { ProjectDossier } from "@/components/ProjectDossier";
 import { projects } from "@/data/content";
 
 export const metadata: Metadata = {
@@ -12,14 +11,11 @@ export const metadata: Metadata = {
 };
 
 export default function WorkPage() {
-  const featured = projects.filter((p) => p.featured);
-  const rest = projects.filter((p) => !p.featured);
-
   return (
     <div className="pt-14">
-      <Section label="~/work" className="!pb-0">
+      <Section label="~/work">
         <Reveal>
-          <h1 className="tracking-display font-sans text-[40px] font-bold text-text">
+          <h1 className="font-display text-[clamp(34px,5vw,48px)] font-bold uppercase leading-tight text-text">
             Selected Work
           </h1>
           <p className="mt-3 max-w-[52ch] text-[15px] leading-relaxed text-text-dim">
@@ -28,21 +24,11 @@ export default function WorkPage() {
           </p>
         </Reveal>
 
-        <div className="mt-12 space-y-6">
-          {featured.map((p, i) => (
-            <Reveal key={p.slug} delay={i * 0.05}>
-              <CaseStudy project={p} />
-            </Reveal>
-          ))}
-
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {rest.map((p, i) => (
-              <Reveal key={p.slug} delay={i * 0.05}>
-                <ProjectCard project={p} />
-              </Reveal>
-            ))}
+        <Reveal delay={0.08}>
+          <div className="mt-10">
+            <ProjectDossier projects={projects} />
           </div>
-        </div>
+        </Reveal>
       </Section>
     </div>
   );
